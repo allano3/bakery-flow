@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bakery Flow · Pipeline viewer</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header><div class="brand"><span data-icon="wheat"></span>Bakery Flow</div><span class="subtitle">Pipeline viewer</span>
+<div id="warning">Illustrative scenario, not study results</div>
+<button id="load" data-icon="upload">Load log</button><input type="file" hidden id="file" accept=".json,application/json">
+</header>
+<main>
+<section class="workspace">
+<div class="card viewer">
+<div id="floor">
+<canvas aria-label="Bakery floor. Drag to orbit and scroll to zoom."></canvas>
+<div class="row top"><h2>Factory floor</h2><span id="live"></span><div id="legend"></div></div>
+<div id="labels"></div>
+<div class="row bottom"><span data-icon="orbit">Drag to orbit &nbsp;·&nbsp; Scroll to zoom</span>
+<div class="group"><button title="Zoom out" id="minus">−</button><button title="Zoom in" id="plus">+</button><button title="Reset view" id="reset" data-icon="focus"></button></div></div>
+</div>
+<section class="playback">
+<div class="row"><button id="play"></button><button title="Restart replay" id="restart" data-icon="restart"></button>
+<div class="group" id="speed"><button>1×</button><button>4×</button><button>16×</button></div>
+<span id="day" data-icon="calendar"></span><strong id="time"></strong></div>
+<input id="timeline" aria-label="Replay time" type="range" min="0" max="960" value="0" step="0.01">
+<div class="row ticks"><span>Day 1 · 06:00</span><span id="mid">Day 2 · 06:00</span><span id="end"></span></div>
+</section>
+</div>
+<section class="card disruptions"><div class="row"><h2 data-icon="bolt">Disruptions</h2><span id="feedback" role="status">Trigger an event during replay</span></div>
+<div id="actions"><button data-icon="clock">Rush order</button><button data-icon="fire">Oven outage</button><button data-icon="truck">Late delivery</button><button data-icon="batch">Failed batch</button></div>
+</section>
+</section>
+<aside>
+<section class="card">
+<h2 data-icon="eye">Team visibility</h2>
+<label for="team">Viewing as</label><select id="team"></select>
+<div class="label">Condition</div>
+<div id="condition"><button>Siloed</button><button>Upstream</button><button>Downstream</button><button>Both neighbors</button><button>Full pipeline</button></div>
+<hr><div class="label" id="knows"></div><div id="facts"></div>
+</section>
+<section class="card costs"><div class="row"><h2 data-icon="chart">Running costs</h2><small>Global</small></div>
+<div id="expenses"></div>
+<hr><div class="row"><b>Total cost</b><strong id="total"></strong></div>
+</section>
+</aside>
+</main>
+<script src="src/replay.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/data.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

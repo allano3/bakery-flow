@@ -1,0 +1,9 @@
+{
+  "name": "bakery-flow",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "sample": "node src/sample.cjs && node src/bundle.cjs"
+  },
+  "dependencies": {"three": "0.170.0"}
+}

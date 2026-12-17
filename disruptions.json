@@ -1,0 +1,28 @@
+[
+  [
+    {"timestamp":0,"type":"order","station":"Sales","product":"pastries","quantity":8,"id":"rush","deadline":12},
+    {"timestamp":0,"type":"notice","station":"Sales","product":"pastries","quantity":0,"duration":22,"text":"Rush · 8 pastries"},
+    {"timestamp":2,"type":"notice","station":"Packing","product":"pastries","quantity":8,"duration":22,"text":"+8 rush items"},
+    {"timestamp":12,"type":"late","station":"Sales","product":"pastries","quantity":1,"id":"rush","cost":12},
+    {"timestamp":24,"type":"transfer","station":"Packing","product":"pastries","quantity":8,"duration":10},
+    {"timestamp":34,"type":"pickup","station":"Sales","product":"pastries","quantity":1,"id":"rush"}
+  ],
+  [
+    {"timestamp":0,"type":"notice","station":"Baking","product":"loaves","quantity":0,"duration":35,"offline":true,"text":"Oven outage"},
+    {"timestamp":2,"type":"notice","station":"Mixing","product":"loaves","quantity":5,"duration":33,"text":"+5 batches held"},
+    {"timestamp":4,"type":"dough","station":"Baking","product":"loaves","quantity":3,"duration":20,"life":20},
+    {"timestamp":24,"type":"waste","station":"Baking","product":"loaves","quantity":3,"cost":9},
+    {"timestamp":24,"type":"notice","station":"Baking","product":"loaves","quantity":0,"duration":10,"text":"3 batches discarded"}
+  ],
+  [
+    {"timestamp":0,"type":"notice","station":"Procurement","product":"rolls","quantity":3,"duration":36,"text":"Supplier delayed"},
+    {"timestamp":2,"type":"notice","station":"Mixing","product":"rolls","quantity":4,"duration":36,"text":"4 awaiting flour"},
+    {"timestamp":36,"type":"transfer","station":"Procurement","product":"rolls","quantity":3,"duration":10}
+  ],
+  [
+    {"timestamp":0,"type":"notice","station":"Mixing","product":"loaves","quantity":0,"duration":24,"text":"Batch failed"},
+    {"timestamp":0,"type":"waste","station":"Mixing","product":"loaves","quantity":2,"cost":6},
+    {"timestamp":2,"type":"notice","station":"Baking","product":"loaves","quantity":2,"duration":24,"text":"2 awaiting remake"},
+    {"timestamp":26,"type":"transfer","station":"Mixing","product":"loaves","quantity":2,"duration":10}
+  ]
+]
